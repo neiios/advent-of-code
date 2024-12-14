@@ -29,7 +29,7 @@ def part2(left: List[Int], right: List[Int]) =
   left.map { l => l * right.filter(r => r == l).size }.sum
 
 @main
-def hello(): Unit =
+def day1(): Unit =
   val inputPath = "./day1.input"
 
   val (left, right) = readInput(inputPath)

@@ -6,10 +6,9 @@
       default = pkgs.mkShell {
         packages = with pkgs; [
           scala
-          sbt
+          scala-cli
           scalafmt
           scalafix
-          scala-cli
           metals
           nixfmt-rfc-style
         ];
