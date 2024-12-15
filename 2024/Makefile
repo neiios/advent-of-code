@@ -3,3 +3,6 @@ day1:
 
 day2:
 	scala day2.scala
+
+day3:
+	scala day3.sc

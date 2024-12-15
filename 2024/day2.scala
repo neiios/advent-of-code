@@ -1,5 +1,3 @@
-package day2
-
 import scala.io.Source
 import scala.util.Using
 import scala.math._
