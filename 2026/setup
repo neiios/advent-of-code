@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+unset CDPATH
+
+cd -- "$(dirname -- "$0")"
+
+tmp_dir=$(mktemp -d)
+trap 'rm -rf -- "${tmp_dir}"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+curl -fL -o "${tmp_dir}/python.tar.gz" "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.11.18%2B20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+curl -fL -o "${tmp_dir}/docs.tar.bz2" "https://docs.python.org/3.11/archives/python-3.11.18-docs-html.tar.bz2"
+
+(cd -- "${tmp_dir}" && sha256sum -c) <<'EOF'
+d873f435e58d396a18858d4f52a335f1abe8cea385cb9d411ec511f958249d54  python.tar.gz
+b5e00b0b330ed3ed062bd8fdee89a340140e7d96817d76ac2cb757a7f4c47b7a  docs.tar.bz2
+EOF
+
+rm -rf .python
+mkdir -p .python/docs
+tar -xjf "${tmp_dir}/docs.tar.bz2" --strip-components=1 -C .python/docs
+tar -xzf "${tmp_dir}/python.tar.gz" --strip-components=1 -C .python
+ln -sf pydoc3 .python/bin/pydoc

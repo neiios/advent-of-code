@@ -1,0 +1,28 @@
+_aoc_root=
+if [ -n "${BASH_VERSION:-}" ]; then
+    _aoc_root="${BASH_SOURCE:-}"
+elif [ -n "${ZSH_VERSION:-}" ]; then
+    eval '_aoc_root="${(%):-%x}"'
+fi
+_aoc_root=$(unset CDPATH; command cd -- "$(dirname -- "${_aoc_root:-.}")" >/dev/null && command pwd)
+
+if [ ! -d "${_aoc_root}/.python/bin" ]; then
+    printf '%s\n' "missing ${_aoc_root}/.python/bin; run ./setup first" >&2
+    unset _aoc_root
+    return 1 2>/dev/null || exit 1
+fi
+
+case ":${PATH:-}:" in
+    *":${_aoc_root}/.python/bin:"*) ;;
+    *) export PATH="${_aoc_root}/.python/bin${PATH:+:${PATH}}" ;;
+esac
+
+export PYTHONNOUSERSITE=1
+export PYTHONDOCS="${_aoc_root}/.python/docs/library"
+
+case "${PS1:-}" in
+    ""|*"[py3.11]"*) ;;
+    *) PS1="[py3.11] ${PS1}" ;;
+esac
+
+unset _aoc_root
